@@ -206,7 +206,7 @@ export class AzureSSOHandler {
 
   public async validate(req: any, res: any, next?: any): Promise<void> {
     const cookieNames = this.config.cookieNames || defaultCookieNames;
-    const accessToken = req.cookies[cookieNames.accessToken];
+    const accessToken = req.cookies[cookieNames.accessToken] || this._getBearerToken(req);
     const idToken = req.cookies[cookieNames.idToken];
     const result = await this.validateTokens(accessToken, idToken);
     const isAcceptableAccessToken = result.isValidAccessToken || this.config.allowInvalidAccessToken;
@@ -221,6 +221,11 @@ export class AzureSSOHandler {
     } else {
       res.status(401).json(result);
     }
+  }
+
+  private _getBearerToken(req: any) {
+    const authHeader = req.headers.Authorization ?? req.headers.authorization;
+    return authHeader ? authHeader.split(/bearer +/i)[1] : undefined;
   }
   
   // Validate both access_token and id_token using jwks-rsa and jsonwebtoken

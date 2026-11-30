@@ -15,8 +15,8 @@ const config: AzureSSOConfig = {
     idToken: 'id_token';
     refreshToken: 'refresh_token';
   },
-  allowInvalidAccessToken: true,
-  allowInvalidIdToken: false,
+  allowInvalidAccessToken: false,
+  allowInvalidIdToken: true,
 };
 
 const handler = new AzureSSOHandler(config);
@@ -29,3 +29,5 @@ const handler = new AzureSSOHandler(config);
 1. `handler.validate(req, res)` to respond with decoded tokens or 401
 1. `handler.validate(req, res, next)` to using as middlware, setting req[cookieNames.accessToken] and req[cookieNames.idToken] with the decoded access and id tokens (or responding with 401)
 1. `handler.validateTokens(accessToken, idToken)` to validate and decode the tokens
+
+Now supports Bearer token in the Authorization header - this must be a valid access token.

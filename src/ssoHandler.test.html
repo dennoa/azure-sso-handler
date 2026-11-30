@@ -15,10 +15,14 @@
   <button id="validateBtn">Validate</button>
   <button id="logoutBtn">Logout with redirect</button>
   <button id="logoutBtn2">Logout without redirect</button>
+  <div>
+    <input id="bearerToken" />
+    <button id="bearerTokenBtn">Send bearer token</button>
+  </div>
   <div id="result"></div>
   <script>
-    function validate() {
-      fetch('/validate')
+    function validate(opts) {
+      fetch('/validate', opts)
         .then(response => {
           if (response.status === 200) {
             return response.json();
@@ -44,6 +48,14 @@
       fetch('/logout').then(validate).catch(err => {
         document.getElementById('result').innerText = err.message;
       });
+    };
+    document.getElementById('bearerTokenBtn').onclick = function() {
+      const token = document.getElementById('bearerToken').value;
+      validate({
+        headers: {
+          Authorization: `Bearer ${token}`,
+        }
+      })
     };
     document.addEventListener('DOMContentLoaded', validate);
   </script>
